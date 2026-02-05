@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHEF TIEN MANH 12A16 - Vietnamese Traditional Food Blog</title>
+    <meta name="description" content="Authentic Vietnamese recipes, cooking tutorials, and food photography by Chef Tien Manh 12A16">
+    <meta name="keywords" content="Vietnamese food, traditional recipes, cooking blog, Asian cuisine, Chef Tien Manh">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'viet-red': '#d70018',
+                        'viet-yellow': '#ffc107',
+                        'viet-green': '#28a745',
+                        'primary': '#1a202c',
+                        'secondary': '#4a5568'
+                    },
+                    fontFamily: {
+                        'display': ['"Playfair Display"', 'serif'],
+                        'body': ['"Open Sans"', 'sans-serif']
+                    },
+                    animation: {
+                        'bounce-slow': 'bounce 2s infinite',
+                        'pulse-slow': 'pulse 3s infinite',
+                        'shake': 'shake 0.5s ease-in-out'
+                    },
+                    keyframes: {
+                        shake: {
+                            '0%, 100%': { transform: 'translateX(0)' },
+                            '25%': { transform: 'translateX(-5px)' },
+                            '75%': { transform: 'translateX(5px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        .language-switch {
+            transition: all 0.3s ease;
+        }
+        .blind-box {
+            cursor: pointer;
+            transition: transform 0.5s ease;
+            perspective: 1000px;
+        }
+        .blind-box-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .blind-box.open .blind-box-inner {
+            transform: rotateY(180deg);
+        }
+        .blind-box-front, .blind-box-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        .blind-box-back {
+            transform: rotateY(180deg);
+        }
+        .recipe-card {
+            transition: all 0.3s ease;
+        }
+        .recipe-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .step-number {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background-color: #d70018;
+            color: white;
+            font-weight: bold;
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #d70018;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .active-nav::after {
+            width: 100%;
+        }
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+        @media (max-width: 640px) {
+            .mobile-stack {
+                flex-direction: column;
+            }
+            .mobile-full {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50 font-body text-gray-800">
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center py-4">
+                <!-- Logo and Brand -->
+                <div class="flex items-center space-x-3 mb-4 md:mb-0">
+                    <div class="w-12 h-12 rounded-full bg-viet-red flex items-center justify-center">
+                        <i class="fas fa-utensils text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl md:text-3xl font-bold font-display text-primary">CHEF TIEN MANH 12A16</h1>
+                        <p class="text-sm text-secondary">Vietnamese Traditional Food Blog</p>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="flex flex-wrap justify-center gap-4 md:gap-8 mb-4 md:mb-0">
+                    <a href="#home" class="nav-link active-nav text-viet-red font-semibold" onclick="navigateTo('home')">Home</a>
+                    <a href="#noodle-recipes" class="nav-link text-gray-600 hover:text-viet-red" onclick="navigateTo('noodle-recipes')">Noodle Dishes</a>
+                    <a href="#rice-recipes" class="nav-link text-gray-600 hover:text-viet-red" onclick="navigateTo('rice-recipes')">Rice Dishes</a>
+                    <a href="#dessert-recipes" class="nav-link text-gray-600 hover:text-viet-red" onclick="navigateTo('dessert-recipes')">Desserts</a>
+                </nav>
+
+                <!-- Language Switch -->
+                <div class="flex items-center space-x-2">
+                    <button id="languageBtn" class="language-switch px-4 py-2 rounded-full bg-viet-red text-white hover:bg-red-700 transition-colors flex items-center space-x-2" onclick="toggleLanguage()">
+                        <i class="fas fa-globe"></i>
+                        <span id="languageText">English</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <!-- Hero Section -->
+            <div class="bg-gradient-to-r from-viet-red to-viet-yellow rounded-2xl p-8 mb-12 text-white">
+                <div class="max-w-3xl mx-auto text-center">
+                    <h2 class="text-4xl md:text-5xl font-display font-bold mb-4" data-en="Welcome to Authentic Vietnamese Cuisine" data-vi="Chào mừng đến với ẩm thực Việt Nam đích thực">Welcome to Authentic Vietnamese Cuisine</h2>
+                    <p class="text-xl mb-8" data-en="Discover traditional recipes, cooking techniques, and food photography from Vietnam" data-vi="Khám phá công thức truyền thống, kỹ thuật nấu ăn và nhiếp ảnh ẩm thực từ Việt Nam">Discover traditional recipes, cooking techniques, and food photography from Vietnam</p>
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <button class="bg-white text-viet-red px-6 py-3 rounded-full font-semibold hover:bg-gray-100 transition-colors" onclick="navigateTo('noodle-recipes')" data-en="Explore Recipes" data-vi="Khám phá Công thức">Explore Recipes</button>
+                        <button class="border-2 border-white text-white px-6 py-3 rounded-full font-semibold hover:bg-white hover:text-viet-red transition-colors" onclick="scrollToBlindBox()" data-en="Try Blind Box Game" data-vi="Thử trò chơi Hộp bí mật">Try Blind Box Game</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Recipes -->
+            <div class="mb-12">
+                <h3 class="text-3xl font-display font-bold mb-8 text-center text-primary" data-en="Featured Recipes" data-vi="Công thức nổi bật">Featured Recipes</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Recipe 1 -->
+                    <div class="recipe-card bg-white rounded-xl shadow-lg overflow-hidden">
+                        <img src="https://i-giadinh.vnecdn.net/2025/11/17/Pho-bo-Ha-Noi-7-vnexpress-1763-7388-9585-1763372391.jpg" alt="Pho Bo - Vietnamese Beef Noodle Soup" class="w-full h-48 object-cover" loading="lazy">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3 py-1 bg-viet-red text-white text-sm rounded-full">Noodles</span>
+                                <span class="text-gray-500"><i class="fas fa-clock"></i> 2h</span>
+                            </div>
+                            <h4 class="text-xl font-bold mb-2">Phở bò</h4>
+                            <p class="text-gray-600 mb-4" data-en="Traditional Vietnamese beef noodle soup with aromatic broth" data-vi="Món phở bò truyền thống với nước dùng thơm ngon">Traditional Vietnamese beef noodle soup with aromatic broth</p>
+                            <button class="w-full bg-viet-red text-white py-2 rounded-lg hover:bg-red-700 transition-colors" onclick="navigateTo('noodle-recipes')" data-en="View Recipe" data-vi="Xem công thức">View Recipe</button>
+                        </div>
+                    </div>
+
+                    <!-- Recipe 2 -->
+                    <div class="recipe-card bg-white rounded-xl shadow-lg overflow-hidden">
+                        <img src="https://i-giadinh.vnecdn.net/2024/03/07/7-Hoan-thien-thanh-pham-1-6244-1709800134.jpg" alt="Com Tam - Broken Rice with Grilled Pork" class="w-full h-48 object-cover" loading="lazy">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3 py-1 bg-viet-green text-white text-sm rounded-full">Rice</span>
+                                <span class="text-gray-500"><i class="fas fa-clock"></i> 45m</span>
+                            </div>
+                            <h4 class="text-xl font-bold mb-2">Cơm tấm</h4>
+                            <p class="text-gray-600 mb-4" data-en="Broken rice with grilled pork, egg, and pickled vegetables" data-vi="Cơm tấm với sườn nướng, trứng và đồ chua">Broken rice with grilled pork, egg, and pickled vegetables</p>
+                            <button class="w-full bg-viet-green text-white py-2 rounded-lg hover:bg-green-700 transition-colors" onclick="navigateTo('rice-recipes')" data-en="View Recipe" data-vi="Xem công thức">View Recipe</button>
+                        </div>
+                    </div>
+
+                    <!-- Recipe 3 -->
+                    <div class="recipe-card bg-white rounded-xl shadow-lg overflow-hidden">
+                        <img src="https://i.pinimg.com/736x/3b/e1/87/3be1877ce665477f34fdcdaf537e921b.jpg" alt="Che Ba Mau - Three Color Dessert" class="w-full h-48 object-cover" loading="lazy">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3 py-1 bg-viet-yellow text-gray-800 text-sm rounded-full">Dessert</span>
+                                <span class="text-gray-500"><i class="fas fa-clock"></i> 30m</span>
+                            </div>
+                            <h4 class="text-xl font-bold mb-2">Chè ba màu</h4>
+                            <p class="text-gray-600 mb-4" data-en="Colorful dessert with mung bean, red bean, and coconut milk" data-vi="Món chè ba màu với đậu xanh, đậu đỏ và nước cốt dừa">Colorful dessert with mung bean, red bean, and coconut milk</p>
+                            <button class="w-full bg-viet-yellow text-gray-800 py-2 rounded-lg hover:bg-yellow-600 transition-colors" onclick="navigateTo('dessert-recipes')" data-en="View Recipe" data-vi="Xem công thức">View Recipe</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blind Box Game -->
+            <div class="bg-white rounded-2xl shadow-xl p-8 mb-12">
+                <h3 class="text-3xl font-display font-bold mb-6 text-center text-primary" data-en="Blind Box Recipe Game" data-vi="Trò chơi Hộp bí mật Công thức">Blind Box Recipe Game</h3>
+                <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto" data-en="Click the box to reveal a random Vietnamese recipe! Perfect for trying something new." data-vi="Nhấp vào hộp để khám phá một công thức Việt Nam ngẫu nhiên! Hoàn hảo để thử món mới.">Click the box to reveal a random Vietnamese recipe! Perfect for trying something new.</p>
+                
+                <div class="flex flex-col items-center">
+                    <!-- Blind Box -->
+                    <div id="blindBox" class="blind-box w-64 h-64 mb-8" onclick="openBlindBox()">
+                        <div class="blind-box-inner">
+                            <!-- Front of the box -->
+                            <div class="blind-box-front bg-gradient-to-br from-viet-red to-viet-yellow text-center p-6">
+                                <i class="fas fa-gift text-white text-6xl mb-4"></i>
+                                <h4 class="text-2xl font-bold text-white" data-en="Click to Open!" data-vi="Nhấn để Mở!">Click to Open!</h4>
+                                <p class="text-white mt-2" data-en="Surprise Recipe Inside" data-vi="Công thức bất ngờ bên trong">Surprise Recipe Inside</p>
+                            </div>
+                            <!-- Back of the box (content) -->
+                            <div class="blind-box-back bg-gradient-to-br from-viet-green to-blue-500 text-white text-center p-6">
+                                <div id="randomRecipe">
+                                    <!-- Content will be populated by JavaScript -->
+                                </div>
+                                <button class="mt-4 px-4 py-2 bg-white text-viet-green rounded-lg font-semibold hover:bg-gray-100" onclick="openBlindBox()" data-en="Try Again" data-vi="Thử lại">Try Again</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Game Instructions -->
+                    <div class="text-center max-w-md">
+                        <div class="flex items-center justify-center space-x-2 mb-4">
+                            <div class="w-3 h-3 bg-viet-red rounded-full"></div>
+                            <div class="w-3 h-3 bg-viet-yellow rounded-full"></div>
+                            <div class="w-3 h-3 bg-viet-green rounded-full"></div>
+                        </div>
+                        <p class="text-gray-600" data-en="Each click reveals a different traditional Vietnamese recipe with cooking instructions" data-vi="Mỗi lần nhấp sẽ tiết lộ một công thức Việt Nam truyền thống khác nhau với hướng dẫn nấu ăn">Each click reveals a different traditional Vietnamese recipe with cooking instructions</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- About Chef -->
+            <div class="bg-gradient-to-r from-gray-100 to-white rounded-2xl p-8">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/3 mb-6 md:mb-0">
+                        <img src="https://www.messenger.com/7804dfbc-283c-43a6-b683-4096d337b5ad-cover mx-auto shadow-lg" loading="lazy">
+                    </div>
+                    <div class="md:w-2/3 md:pl-12">
+                        <h3 class="text-3xl font-display font-bold mb-4 text-primary" data-en="About Chef Tien Manh 12A16" data-vi="Về Đầu bếp Tiến Mạnh 12A16">About Chef Tien Manh 12A16</h3>
+                        <p class="text-gray-600 mb-4" data-en="With over 15 years of experience in traditional Vietnamese cuisine, I'm passionate about preserving and sharing authentic recipes passed down through generations." data-vi="Với hơn 15 năm kinh nghiệm trong ẩm thực Việt Nam truyền thống, tôi đam mê bảo tồn và chia sẻ các công thức đích thực được truyền qua nhiều thế hệ.">With over 15 years of experience in traditional Vietnamese cuisine, I'm passionate about preserving and sharing authentic recipes passed down through generations.</p>
+                        <p class="text-gray-600" data-en="Join me on this culinary journey to explore the rich flavors and techniques of Vietnam's food heritage." data-vi="Hãy cùng tôi trên hành trình ẩm thực này để khám phá hương vị phong phú và kỹ thuật của di sản ẩm thực Việt Nam.">Join me on this culinary journey to explore the rich flavors and techniques of Vietnam's food heritage.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Noodle Recipes Page -->
+        <section id="noodle-recipes" class="page hidden">
+            <div class="mb-8">
+                <button class="flex items-center text-viet-red hover:text-red-700 mb-6" onclick="navigateTo('home')">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    <span data-en="Back to Home" data-vi="Quay lại Trang chủ">Back to Home</span>
+                </button>
+                <h2 class="text-4xl font-display font-bold mb-2 text-primary" data-en="Vietnamese Noodle Dishes" data-vi="Món mì Việt Nam">Vietnamese Noodle Dishes</h2>
+                <p class="text-gray-600" data-en="Traditional noodle soups and stir-fried noodle dishes" data-vi="Các món phở truyền thống và mì xào">Traditional noodle soups and stir-fried noodle dishes</p>
+            </div>
+
+            <!-- Featured Noodle Recipe -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden mb-12">
+                <div class="md:flex">
+                    <div class="md:w-1/2">
+                        <img src="https://i-giadinh.vnecdn.net/2025/11/17/Pho-bo-Ha-Noi-7-vnexpress-1763-7388-9585-1763372391.jpg
+" alt="Pho Bo detailed preparation" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                    <div class="md:w-1/2 p-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 bg-viet-red text-white text-sm rounded-full">Featured</span>
+                            <div class="flex items-center space-x-4">
+                                <span class="text-gray-500"><i class="fas fa-clock"></i> 2 hours</span>
+                                <span class="text-gray-500"><i class="fas fa-user-friends"></i> 4 servings</span>
+                            </div>
+                        </div>
+                        <h3 class="text-3xl font-bold mb-4">Phở bò - Beef Noodle Soup</h3>
+                        <p class="text-gray-600 mb-6" data-en="The iconic Vietnamese noodle soup with rich beef broth, rice noodles, and fresh herbs" data-vi="Món phở biểu tượng của Việt Nam với nước dùng bò đậm đà, bánh phở và rau thơm tươi">The iconic Vietnamese noodle soup with rich beef broth, rice noodles, and fresh herbs</p>
+                        
+                        <h4 class="text-xl font-bold mb-3" data-en="Cooking Steps" data-vi="Các bước nấu">Cooking Steps</h4>
+                        <div class="space-y-4 mb-6">
+                            <div class="flex items-start">
+                                <div class="step-number mr-4 flex-shrink-0">1</div>
+                                <p data-en="Char onion and ginger, then simmer with beef bones for 4-6 hours" data-vi="Nướng hành tây và gừng, sau đó ninh với xương bò trong 4-6 giờ">Char onion and ginger, then simmer with beef bones for 4-6 hours</p>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="step-number mr-4 flex-shrink-0">2</div>
+                                <p data-en="Strain broth and season with fish sauce, rock sugar, and spices" data-vi="Lọc nước dùng và nêm với nước mắm, đường phèn và gia vị">Strain broth and season with fish sauce, rock sugar, and spices</p>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="step-number mr-4 flex-shrink-0">3</div>
+                                <p data-en="Slice beef thinly and blanch in hot broth before serving" data-vi="Thái thịt bò mỏng và chần trong nước dùng nóng trước khi phục vụ">Slice beef thinly and blanch in hot broth before serving</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3">
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Beef</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Rice Noodles</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Star Anise</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Cinnamon</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- More Noodle Recipes -->
+            <h3 class="text-2xl font-bold mb-6" data-en="More Noodle Recipes" data-vi="Thêm công thức mì">More Noodle Recipes</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Bun Cha -->
+                <div class="recipe-card bg-white rounded-xl shadow-md overflow-hidden">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4FLvnGIXP9QJZTJ02Mo8DCTw8g5XDcenjlA&s" alt="Bun Cha - Grilled Pork with Noodles" class="w-full h-40 object-cover" loading="lazy">
+                    <div class="p-5">
+                        <h4 class="text-lg font-bold mb-2">Bún Chả</h4>
+                        <p class="text-gray-600 text-sm mb-4" data-en="Grilled pork patties served with rice vermicelli and herbs" data-vi="Chả viên nướng ăn kèm với bún và rau thơm">Grilled pork patties served with rice vermicelli and herbs</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-500 text-sm"><i class="fas fa-clock"></i> 1h 30m</span>
+                            <button class="text-viet-red hover:text-red-700 font-semibold" onclick="showRecipeDetail('bun-cha')" data-en="View Details" data-vi="Xem chi tiết">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hu Tieu -->
+                <div class="recipe-card bg-white rounded-xl shadow-md overflow-hidden">
+                    <img src="https://i-giadinh.vnecdn.net/2023/05/15/Buoc-8-Thanh-pham-1-8-8366-1684125654.jpg" alt="Hu Tieu - Pork and Seafood Noodle Soup" class="w-full h-40 object-cover" loading="lazy">
+                    <div class="p-5">
+                        <h4 class="text-lg font-bold mb-2">Hủ Tiếu</h4>
+                        <p class="text-gray-600 text-sm mb-4" data-en="Clear broth noodle soup with pork and seafood" data-vi="Món hủ tiếu nước trong với thịt heo và hải sản">Clear broth noodle soup with pork and seafood</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-500 text-sm"><i class="fas fa-clock"></i> 2h</span>
+                            <button class="text-viet-red hover:text-red-700 font-semibold" onclick="showRecipeDetail('hu-tieu')" data-en="View Details" data-vi="Xem chi tiết">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mi Quảng -->
+                <div class="recipe-card bg-white rounded-xl shadow-md overflow-hidden">
+                    <img src="https://cdn2.fptshop.com.vn/unsafe/1920x0/filters:format(webp):quality(75)/mi_quang_phu_chiem_1ed1430e57.jpg" alt="Mi Quang - Turmeric Noodles" class="w-full h-40 object-cover" loading="lazy">
+                    <div class="p-5">
+                        <h4 class="text-lg font-bold mb-2">Mì Quảng</h4>
+                        <p class="text-gray-600 text-sm mb-4" data-en="Central Vietnam's turmeric noodles with shrimp and pork" data-vi="Mì Quảng từ miền Trung với tôm và thịt heo">Central Vietnam's turmeric noodles with shrimp and pork</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-500 text-sm"><i class="fas fa-clock"></i> 1h 45m</span>
+                            <button class="text-viet-red hover:text-red-700 font-semibold" onclick="showRecipeDetail('mi-quang')" data-en="View Details" data-vi="Xem chi tiết">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rice Recipes Page -->
+        <section id="rice-recipes" class="page hidden">
+            <div class="mb-8">
+                <button class="flex items-center text-viet-red hover:text-red-700 mb-6" onclick="navigateTo('home')">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    <span data-en="Back to Home" data-vi="Quay lại Trang chủ">Back to Home</span>
+                </button>
+                <h2 class="text-4xl font-display font-bold mb-2 text-primary" data-en="Vietnamese Rice Dishes" data-vi="Món cơm Việt Nam">Vietnamese Rice Dishes</h2>
+                <p class="text-gray-600" data-en="From everyday meals to festive occasions" data-vi="Từ bữa ăn hàng ngày đến dịp lễ hội">From everyday meals to festive occasions</p>
+            </div>
+
+            <!-- Featured Rice Recipe -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden mb-12">
+                <div class="md:flex">
+                    <div class="md:w-1/2 p-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 bg-viet-green text-white text-sm rounded-full">Featured</span>
+                            <div class="flex items-center space-x-4">
+                                <span class="text-gray-500"><i class="fas fa-clock"></i> 45 minutes</span>
+                                <span class="text-gray-500"><i class="fas fa-user-friends"></i> 2 servings</span>
+                            </div>
+                        </div>
+                        <h3 class="text-3xl font-bold mb-4">Cơm tấm sườn bì chả</h3>
+                        <p class="text-gray-600 mb-6" data-en="Grilled pork chop served with broken rice, fried egg, and pickled vegetables" data-vi="Sườn nướng ăn kèm với cơm tấm, trứng ốp la và đồ chua">Grilled pork chop served with broken rice, fried egg, and pickled vegetables</p>
+                        
+                        <h4 class="text-xl font-bold mb-3" data-en="Cooking Steps" data-vi="Các bước nấu">Cooking Steps</h4>
+                        <div class="space-y-4 mb-6">
+                            <div class="flex items-start">
+                                <div class="step-number mr-4 flex-shrink-0" style="background-color: #28a745;">1</div>
+                                <p data-en="Marinate pork chops with fish sauce, sugar, garlic, and lemongrass" data-vi="Ướp sườn với nước mắm, đường, tỏi và sả">Marinate pork chops with fish sauce, sugar, garlic, and lemongrass</p>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="step-number mr-4 flex-shrink-0" style="background-color: #28a745;">2</div>
+                                <p data-en="Grill pork chops until caramelized and cooked through" data-vi="Nướng sườn đến khi caramel hóa và chín đều">Grill pork chops until caramelized and cooked through</p>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="step-number mr-4 flex-shrink-0" style="background-color: #28a745;">3</div>
+                                <p data-en="Serve with broken rice, fried egg, and nuoc mam dipping sauce" data-vi="Phục vụ với cơm tấm, trứng ốp la và nước mắm pha">Serve with broken rice, fried egg, and nuoc mam dipping sauce</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3">
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Pork Chop</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Broken Rice</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Fish Sauce</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Pickled Vegetables</span>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2">
+                        <img src="https://i-giadinh.vnecdn.net/2024/03/07/7-Hoan-thien-thanh-pham-1-6244-1709800134.jpg
+" alt="Com Tam Suon Nuong presentation" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                </div>
+            </div>
+
+            <!-- More Rice Recipes -->
+            <h3 class="text-2xl font-bold mb-6" data-en="More Rice Recipes" data-vi="Thêm công thức cơm">More Rice Recipes</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Com Ga -->
+                <div class="recipe-card bg-white rounded-xl shadow-md overflow-hidden">
+                    <img src="https://i-giadinh.vnecdn.net/2021/01/29/com2-1611892464-7028-1611892596.jpg" alt="Com Ga - Chicken Rice" class="w-full h-40 object-cover" loading="lazy">
+                    <div class="p-5">
+                        <h4 class="text-lg font-bold mb-2">Cơm Gà</h4>
+                        <p class="text-gray-600 text-sm mb-4" data-en="Hainanese-style chicken rice with ginger sauce" data-vi="Cơm gà kiểu Hải Nam với sốt gừng">Hainanese-style chicken rice with ginger sauce</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-500 text-sm"><i class="fas fa-clock"></i> 1h 15m</span>
+                            <button class="text-viet-green hover:text-green-700 font-semibold" onclick="showRecipeDetail('com-ga')" data-en="View Details" data-vi="Xem chi tiết">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cơm Chay -->
+                <div class="recipe-card bg-white rounded-xl shadow-md overflow-hidden">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRewSwCFZjykPvCSysJ21qysjObsGdliPymUQ&s" alt="Com Chay - Vegetarian Rice" class="w-full h-40 object-cover" loading="lazy">
+                    <div class="p-5">
+                        <h4 class="text-lg font-bold mb-2">Cơm Chay</h4>
+                        <p class="text-gray-600 text-sm mb-4" data-en="Vegetarian rice with tofu and mixed vegetables" data-vi="Cơm chay với đậu phụ và rau củ hỗn hợp">Vegetarian rice with tofu and mixed vegetables</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-500 text-sm"><i class="fas fa-clock"></i> 40m</span>
+                            <button class="text-viet-green hover:text-green-700 font-semibold" onclick="showRecipeDetail('com-chay')" data-en="View Details" data-vi="Xem chi tiết">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Xôi -->
+                <div class="recipe-card bg-white rounded-xl shadow-md overflow-hidden">
+                    <img src="https://icdn.dantri.com.vn/zoom/1200_630/2024/01/24/deo-thom-mon-xoi-dau-xanh-thit-bam1453522442-1706070176556.jpg" alt="Xoi - Sticky Rice" class="w-full h-40 object-cover" loading="lazy">
+                    <div class="p-5">
+                        <h4 class="text-lg font-bold mb-2">Xôi</h4>
+                        <p class="text-gray-600 text-sm mb-4" data-en="Sticky rice with mung bean or served with chicken" data-vi="Xôi với đậu xanh hoặc ăn kèm với gà">Sticky rice with mung bean or served with chicken</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-500 text-sm"><i class="fas fa-clock"></i> 1h</span>
+                            <button class="text-viet-green hover:text-green-700 font-semibold" onclick="showRecipeDetail('xoi')" data-en="View Details" data-vi="Xem chi tiết">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dessert Recipes Page -->
+        <section id="dessert-recipes" class="page hidden">
+            <div class="mb-8">
+                <button class="flex items-center text-viet-red hover:text-red-700 mb-6" onclick="navigateTo('home')">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    <span data-en="Back to Home" data-vi="Quay lại Trang chủ">Back to Home</span>
+                </button>
+                <h2 class="text-4xl font-display font-bold mb-2 text-primary" data-en="Vietnamese Desserts" data-vi="Món tráng miệng Việt Nam">Vietnamese Desserts</h2>
+                <p class="text-gray-600" data-en="Sweet treats and refreshing desserts" data-vi="Các món ngọt và tráng miệng giải nhiệt">Sweet treats and refreshing desserts</p>
+            </div>
+
+            <!-- Featured Dessert Recipe -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden mb-12">
+                <div class="md:flex">
+                    <div class="md:w-1/2">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqusfBP-I5DCbTnvYU5uzHSG2--nhYuZB1Sw&s
+" alt="Che Ba Mau colorful dessert" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                    <div class="md:w-1/2 p-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 bg-viet-yellow text-gray-800 text-sm rounded-full">Featured</span>
+                            <div class="flex items-center space-x-4">
+                                <span class="text-gray-500"><i class="fas fa-clock"></i> 30 minutes</span>
+                                <span class="text-gray-500"><i class="fas fa-user-friends"></i> 4 servings</span>
+                            </div>
+                        </div>
+                        <h3 class="text-3xl font-bold mb-4">Chè ba màu - Three Color Dessert</h3>
+                        <p class="text-gray-600 mb-6" data-en="Layered dessert with mung bean, red bean, jelly, and coconut milk" data-vi="Món chè nhiều lớp với đậu xanh, đậu đỏ, thạch và nước cốt dừa">Layered dessert with mung bean, red bean, jelly, and coconut milk</p>
+                        
+                        <h4 class="text-xl font-bold mb-3" data-en="Cooking Steps" data-vi="Các bước nấu">Cooking Steps</h4>
+                        <div class="space-y-4 mb-6">
+                            <div class="flex items-start">
+                                <div class="step-number mr-4 flex-shrink-0" style="background-color: #ffc107; color: #000;">1</div>
+                                <p data-en="Cook mung beans and red beans separately until soft" data-vi="Nấu đậu xanh và đậu đỏ riêng biệt cho đến khi mềm">Cook mung beans and red beans separately until soft</p>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="step-number mr-4 flex-shrink-0" style="background-color: #ffc107; color: #000;">2</div>
+                                <p data-en="Prepare agar jelly and cut into cubes" data-vi="Chuẩn bị thạch agar và cắt thành khối vuông">Prepare agar jelly and cut into cubes</p>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="step-number mr-4 flex-shrink-0" style="background-color: #ffc107; color: #000;">3</div>
+                                <p data-en="Layer ingredients in glass and pour coconut milk on top" data-vi="Xếp các nguyên liệu trong ly và đổ nước cốt dừa lên trên">Layer ingredients in glass and pour coconut milk on top</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3">
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Mung Bean</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Red Bean</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Coconut Milk</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Agar Jelly</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- More Dessert Recipes -->
+            <h3 class="text-2xl font-bold mb-6" data-en="More Dessert Recipes" data-vi="Thêm công thức tráng miệng">More Dessert Recipes</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Chè trôi nước -->
+                <div class="recipe-card bg-white rounded-xl shadow-md overflow-hidden">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqNVCrKcpWUKi_anJDDbdf0B2i5ajxGe4EmQ&s" alt="Che Troi Nuoc - Glutinous Rice Balls" class="w-full h-40 object-cover" loading="lazy">
+                    <div class="p-5">
+                        <h4 class="text-lg font-bold mb-2">Chè Trôi Nước</h4>
+                        <p class="text-gray-600 text-sm mb-4" data-en="Glutinous rice balls filled with mung bean in ginger syrup" data-vi="Bánh trôi nước nhân đậu xanh trong nước đường gừng">Glutinous rice balls filled with mung bean in ginger syrup</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-500 text-sm"><i class="fas fa-clock"></i> 1h</span>
+                            <button class="text-viet-yellow hover:text-yellow-700 font-semibold" onclick="showRecipeDetail('che-troi-nuoc')" data-en="View Details" data-vi="Xem chi tiết">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bánh Flan -->
+                <div class="recipe-card bg-white rounded-xl shadow-md overflow-hidden">
+                    <img src="https://superfoods.vn/wp-content/uploads/2023/08/banh-flan.jpg" alt="Banh Flan - Vietnamese Caramel Flan" class="w-full h-40 object-cover" loading="lazy">
+                    <div class="p-5">
+                        <h4 class="text-lg font-bold mb-2">Bánh Flan</h4>
+                        <p class="text-gray-600 text-sm mb-4" data-en="Vietnamese-style caramel flan with coffee or coconut milk" data-vi="Bánh flan kiểu Việt Nam với cà phê hoặc nước cốt dừa">Vietnamese-style caramel flan with coffee or coconut milk</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-500 text-sm"><i class="fas fa-clock"></i> 1h 30m</span>
+                            <button class="text-viet-yellow hover:text-yellow-700 font-semibold" onclick="showRecipeDetail('banh-flan')" data-en="View Details" data-vi="Xem chi tiết">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chè đậu xanh -->
+                <div class="recipe-card bg-white rounded-xl shadow-md overflow-hidden">
+                    <img src="https://i-giadinh.vnecdn.net/2024/07/02/Buoc-5-Thanh-pham-1-5-4540-1719904566.jpg" alt="Che Dau Xanh - Mung Bean Pudding" class="w-full h-40 object-cover" loading="lazy">
+                    <div class="p-5">
+                        <h4 class="text-lg font-bold mb-2">Chè Đậu Xanh</h4>
+                        <p class="text-gray-600 text-sm mb-4" data-en="Sweet mung bean pudding with coconut milk" data-vi="Chè đậu xanh ngọt với nước cốt dừa">Sweet mung bean pudding with coconut milk</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-500 text-sm"><i class="fas fa-clock"></i> 45m</span>
+                            <button class="text-viet-yellow hover:text-yellow-700 font-semibold" onclick="showRecipeDetail('che-dau-xanh')" data-en="View Details" data-vi="Xem chi tiết">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-12">
+        <div class="container mx-auto px-4 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-display font-bold mb-4">CHEF TIEN MANH 12A16</h3>
+                    <p class="text-gray-300" data-en="Preserving and sharing authentic Vietnamese culinary traditions since 2008." data-vi="Bảo tồn và chia sẻ truyền thống ẩm thực Việt Nam đích thực từ năm 2008.">Preserving and sharing authentic Vietnamese culinary traditions since 2008.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4" data-en="Quick Links" data-vi="Liên kết nhanh">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-300 hover:text-white transition-colors" onclick="navigateTo('home')" data-en="Home" data-vi="Trang chủ">Home</a></li>
+                        <li><a href="#noodle-recipes" class="text-gray-300 hover:text-white transition-colors" onclick="navigateTo('noodle-recipes')" data-en="Noodle Recipes" data-vi="Công thức mì">Noodle Recipes</a></li>
+                        <li><a href="#rice-recipes" class="text-gray-300 hover:text-white transition-colors" onclick="navigateTo('rice-recipes')" data-en="Rice Recipes" data-vi="Công thức cơm">Rice Recipes</a></li>
+                        <li><a href="#dessert-recipes" class="text-gray-300 hover:text-white transition-colors" onclick="navigateTo('dessert-recipes')" data-en="Dessert Recipes" data-vi="Công thức tráng miệng">Dessert Recipes</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4" data-en="Connect With Us" data-vi="Kết nối với chúng tôi">Connect With Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-viet-red transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-viet-red transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-viet-red transition-colors">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-viet-red transition-colors">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                    <p class="text-gray-300 mt-4" data-en="Subscribe for weekly recipes" data-vi="Đăng ký nhận công thức hàng tuần">Subscribe for weekly recipes</p>
+                    <div class="mt-2 flex">
+                        <input type="email" placeholder="Your email" class="flex-grow px-4 py-2 rounded-l-lg text-gray-800">
+                        <button class="bg-viet-red px-4 py-2 rounded-r-lg hover:bg-red-700 transition-colors" data-en="Subscribe" data-vi="Đăng ký">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p data-en="© 2024 CHEF TIEN MANH 12A16. All rights reserved." data-vi="© 2024 ĐẦU BẾP TIẾN MẠNH 12A16. Tất cả các quyền được bảo lưu.">© 2024 CHEF TIEN MANH 12A16. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Define data at the beginning
+        const recipes = [
+            {
+                "id": 1,
+                "name": "Phở Bò",
+                "nameVi": "Phở Bò",
+                "category": "noodle",
+                "time": "2 hours",
+                "description": "Traditional beef noodle soup with aromatic broth",
+                "descriptionVi": "Món phở bò truyền thống với nước dùng thơm ngon",
+                "ingredients": ["Beef bones", "Rice noodles", "Star anise", "Cinnamon", "Ginger", "Onion"]
+            },
+            {
+                "id": 2,
+                "name": "Bún Chả",
+                "nameVi": "Bún Chả",
+                "category": "noodle",
+                "time": "1.5 hours",
+                "description": "Grilled pork with rice vermicelli and fresh herbs",
+                "descriptionVi": "Thịt nướng với bún và rau thơm tươi",
+                "ingredients": ["Pork", "Rice vermicelli", "Fish sauce", "Sugar", "Garlic", "Herbs"]
+            },
+            {
+                "id": 3,
+                "name": "Cơm Tấm",
+                "nameVi": "Cơm Tấm",
+                "category": "rice",
+                "time": "45 minutes",
+                "description": "Broken rice with grilled pork and egg",
+                "descriptionVi": "Cơm tấm với sườn nướng và trứng",
+                "ingredients": ["Broken rice", "Pork chop", "Egg", "Fish sauce", "Pickled vegetables"]
+            },
+            {
+                "id": 4,
+                "name": "Cơm Gà",
+                "nameVi": "Cơm Gà",
+                "category": "rice",
+                "time": "1 hour",
+                "description": "Hainanese-style chicken rice",
+                "descriptionVi": "Cơm gà kiểu Hải Nam",
+                "ingredients": ["Chicken", "Jasmine rice", "Ginger", "Garlic", "Soy sauce"]
+            },
+            {
+                "id": 5,
+                "name": "Chè Ba Màu",
+                "nameVi": "Chè Ba Màu",
+                "category": "dessert",
+                "time": "30 minutes",
+                "description": "Three-color dessert with beans and coconut milk",
+                "descriptionVi": "Món chè ba màu với đậu và nước cốt dừa",
+                "ingredients": ["Mung bean", "Red bean", "Agar jelly", "Coconut milk", "Sugar"]
+            },
+            {
+                "id": 6,
+                "name": "Bánh Flan",
+                "nameVi": "Bánh Flan",
+                "category": "dessert",
+                "time": "1.5 hours",
+                "description": "Vietnamese caramel flan dessert",
+                "descriptionVi": "Bánh flan caramel kiểu Việt Nam",
+                "ingredients": ["Eggs", "Milk", "Sugar", "Vanilla", "Coffee (optional)"]
+            },
+            {
+                "id": 7,
+                "name": "Bánh Xèo",
+                "nameVi": "Bánh Xèo",
+                "category": "other",
+                "time": "40 minutes",
+                "description": "Vietnamese crispy pancake with shrimp and pork",
+                "descriptionVi": "Bánh xèo giòn với tôm và thịt heo",
+                "ingredients": ["Rice flour", "Turmeric", "Coconut milk", "Shrimp", "Pork", "Bean sprouts"]
+            },
+            {
+                "id": 8,
+                "name": "Gỏi Cuốn",
+                "nameVi": "Gỏi Cuốn",
+                "category": "other",
+                "time": "30 minutes",
+                "description": "Fresh spring rolls with shrimp and herbs",
+                "descriptionVi": "Gỏi cuốn tươi với tôm và rau thơm",
+                "ingredients": ["Rice paper", "Shrimp", "Pork", "Vermicelli", "Herbs", "Lettuce"]
+            }
+        ];
+
+        // State management
+        let currentLanguage = "en";
+        let currentPage = "home";
+        let blindBoxOpened = false;
+
+        // Initialize the page
+        document.addEventListener("DOMContentLoaded", function() {
+            updateNavigation();
+            updateLanguageDisplay();
+        });
+
+        // Language toggle function
+        function toggleLanguage() {
+            currentLanguage = currentLanguage === "en" ? "vi" : "en";
+            updateLanguageDisplay();
+            updateContentLanguage();
+        }
+
+        function updateLanguageDisplay() {
+            const languageText = document.getElementById("languageText");
+            const languageBtn = document.getElementById("languageBtn");
+            
+            if (currentLanguage === "en") {
+                languageText.textContent = "English";
+                languageBtn.innerHTML = '<i class="fas fa-globe"></i><span id="languageText">English</span>';
+            } else {
+                languageText.textContent = "Tiếng Việt";
+                languageBtn.innerHTML = '<i class="fas fa-globe"></i><span id="languageText">Tiếng Việt</span>';
+            }
+        }
+
+        function updateContentLanguage() {
+            // Update all elements with data-en and data-vi attributes
+            const elements = document.querySelectorAll("[data-en], [data-vi]");
+            elements.forEach(element => {
+                if (currentLanguage === "en" && element.hasAttribute("data-en")) {
+                    element.textContent = element.getAttribute("data-en");
+                } else if (currentLanguage === "vi" && element.hasAttribute("data-vi")) {
+                    element.textContent = element.getAttribute("data-vi");
+                }
+            });
+        }
+
+        // Navigation function
+        function navigateTo(pageId) {
+            // Hide all pages
+            document.querySelectorAll(".page").forEach(page => {
+                page.classList.remove("active");
+                page.classList.add("hidden");
+            });
+
+            // Show selected page
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.remove("hidden");
+                targetPage.classList.add("active");
+                currentPage = pageId;
+            }
+
+            // Update navigation styling
+            updateNavigation();
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function updateNavigation() {
+            // Remove active class from all nav links
+            document.querySelectorAll(".nav-link").forEach(link => {
+                link.classList.remove("active-nav");
+                link.classList.remove("text-viet-red");
+                link.classList.add("text-gray-600");
+            });
+
+            // Add active class to current page nav link
+            const activeLink = document.querySelector(`.nav-link[href="#${currentPage}"]`);
+            if (activeLink) {
+                activeLink.classList.add("active-nav");
+                activeLink.classList.add("text-viet-red");
+                activeLink.classList.remove("text-gray-600");
+            }
+        }
+
+        // Blind Box Game
+        function openBlindBox() {
+            const blindBox = document.getElementById("blindBox");
+            const randomRecipeDiv = document.getElementById("randomRecipe");
+            
+            // Add shake animation
+            blindBox.classList.add("animate-shake");
+            
+            // Get random recipe
+            const randomIndex = Math.floor(Math.random() * recipes.length);
+            const recipe = recipes[randomIndex];
+            
+            // Prepare content based on current language
+            let recipeName = currentLanguage === "en" ? recipe.name : recipe.nameVi;
+            let recipeDesc = currentLanguage === "en" ? recipe.description : recipe.descriptionVi;
+            let categoryText = currentLanguage === "en" ? "Category" : "Phân loại";
+            let timeText = currentLanguage === "en" ? "Time" : "Thời gian";
+            let ingredientsText = currentLanguage === "en" ? "Ingredients" : "Nguyên liệu";
+            
+            // Create HTML for the random recipe
+            const recipeHTML = `
+                <div class="text-center">
+                    <i class="fas fa-utensils text-4xl mb-3"></i>
+                    <h4 class="text-xl font-bold mb-2">${recipeName}</h4>
+                    <p class="mb-3">${recipeDesc}</p>
+                    <div class="text-sm">
+                        <p><strong>${categoryText}:</strong> ${recipe.category}</p>
+                        <p><strong>${timeText}:</strong> ${recipe.time}</p>
+                        <p class="mt-2"><strong>${ingredientsText}:</strong></p>
+                        <p class="text-xs">${recipe.ingredients.join(", ")}</p>
+                    </div>
+                </div>
+            `;
+            
+            // Update the content
+            randomRecipeDiv.innerHTML = recipeHTML;
+            
+            // Open the box after a short delay for animation
+            setTimeout(() => {
+                blindBox.classList.remove("animate-shake");
+                blindBox.classList.add("open");
+                blindBoxOpened = true;
+            }, 500);
+        }
+
+        function scrollToBlindBox() {
+            navigateTo("home");
+            setTimeout(() => {
+                const blindBoxSection = document.querySelector("#home .bg-white.rounded-2xl");
+                if (blindBoxSection) {
+                    blindBoxSection.scrollIntoView({ behavior: "smooth" });
+                }
+            }, 100);
+        }
+
+        // Recipe detail modal (simplified version)
+        function showRecipeDetail(recipeId) {
+            alert(currentLanguage === "en" 
+                ? `Detailed recipe for ${recipeId} would open here.` 
+                : `Công thức chi tiết cho ${recipeId} sẽ mở ở đây.`);
+        }
+
+        // Prevent default anchor behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener("click", function(e) {
+                e.preventDefault();
+            });
+        });
+    </script>
+</body>
+</html>
